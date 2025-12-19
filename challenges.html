@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindLock — Défis & Récompenses</title>
+    <meta name="description" content="MindLock — défis, points, badges et classement (optionnel)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-multipage="1" data-initial-view="challenge">
+    <div class="app-shell">
+      <header class="topbar" aria-label="En-tête">
+        <div class="topbar__left">
+          <button class="icon-btn" type="button" data-action="back" aria-label="Retour" title="Retour">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="icon-btn menu-btn" type="button" data-action="toggleMenu" aria-label="Menu" title="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+        <div class="topbar__title" id="topbarTitle">MindLock</div>
+        <div class="topbar__right">
+          <button class="icon-btn" type="button" data-action="next" aria-label="Suivant" title="Suivant">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="icon-btn" type="button" data-action="timer" aria-label="Minuteur" title="Minuteur">
+            <span aria-hidden="true">⏱</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sidebar Menu -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu de navigation" hidden>
+        <div class="sidebar__backdrop" data-action="closeMenu"></div>
+        <div class="sidebar__panel">
+          <div class="sidebar__head">
+            <h2 class="sidebar__title">MindLock</h2>
+            <button class="icon-btn icon-btn--ghost" type="button" data-action="closeMenu" aria-label="Fermer le menu">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <nav class="sidebar__nav">
+            <a href="./welcome.html" class="sidebar__link">Accueil</a>
+            <a href="./onboarding.html" class="sidebar__link">Onboarding</a>
+            <a href="./today.html" class="sidebar__link">Aujourd'hui</a>
+            <a href="./summary.html" class="sidebar__link">Résumé</a>
+            <a href="./challenges.html" class="sidebar__link">Défis</a>
+            <a href="./goals.html" class="sidebar__link">Objectifs</a>
+            <a href="./friends.html" class="sidebar__link">Amis</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="screen">
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <h1>Défis & récompenses</h1>
+              <p class="muted">Défis quotidiens / hebdomadaires, points, badges et niveau.</p>
+            </div>
+            <a class="btn btn--soft" href="./goals.html">Voir mes objectifs</a>
+          </div>
+
+          <article class="card">
+            <div class="rewards-head">
+              <div>
+                <div class="muted">Ton score</div>
+                <div class="rewards-score"><span id="pointsTotal">0</span> points</div>
+                <div class="muted">Niveau <span id="userLevel">1</span> • <span id="nextLevel">0</span> pts avant le prochain</div>
+              </div>
+              <div class="badge-grid" id="badgeGrid"></div>
+            </div>
+            <div class="progressbar" aria-hidden="true">
+              <div class="progressbar__fill" id="levelProgress" style="width: 0%"></div>
+            </div>
+          </article>
+
+          <h2 class="section-title">Défis du jour</h2>
+          <div class="challenge-list" id="dailyChallenges"></div>
+
+          <h2 class="section-title">Défis de la semaine</h2>
+          <div class="challenge-list" id="weeklyChallenges"></div>
+
+          <h2 class="section-title">Classement (optionnel)</h2>
+          <article class="card">
+            <div class="muted" style="margin-bottom:10px;">Classement simulé (amis). Active/désactive via le bouton.</div>
+            <button class="btn btn--primary btn--wide" type="button" data-action="toggleLeaderboard" id="leaderboardBtn">
+              Afficher le classement
+            </button>
+            <div class="leaderboard" id="leaderboard" hidden></div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Navigation principale">
+        <button class="tab" type="button" data-nav="today">
+          <span class="tab__icon" aria-hidden="true">⏱</span>
+          <span class="tab__label">Aujourd’hui</span>
+        </button>
+        <button class="tab" type="button" data-nav="summary">
+          <span class="tab__icon" aria-hidden="true">📊</span>
+          <span class="tab__label">Résumé</span>
+        </button>
+        <button class="tab is-active" type="button" data-nav="challenge" aria-current="page">
+          <span class="tab__icon" aria-hidden="true">🏆</span>
+          <span class="tab__label">Défis</span>
+        </button>
+        <button class="tab" type="button" data-nav="friends">
+          <span class="tab__icon" aria-hidden="true">👥</span>
+          <span class="tab__label">Amis</span>
+        </button>
+        <button class="tab" type="button" data-nav="profile">
+          <span class="tab__icon" aria-hidden="true">🙂</span>
+          <span class="tab__label">Profil</span>
+        </button>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+

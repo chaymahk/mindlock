@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindLock — Objectifs</title>
+    <meta name="description" content="MindLock — objectifs personnels et suivi de progression." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-multipage="1" data-initial-view="goals">
+    <div class="app-shell">
+      <header class="topbar" aria-label="En-tête">
+        <div class="topbar__left">
+          <button class="icon-btn" type="button" data-action="back" aria-label="Retour" title="Retour">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="icon-btn menu-btn" type="button" data-action="toggleMenu" aria-label="Menu" title="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+        <div class="topbar__title" id="topbarTitle">MindLock</div>
+        <div class="topbar__right">
+          <button class="icon-btn" type="button" data-action="next" aria-label="Suivant" title="Suivant">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="icon-btn" type="button" data-action="timer" aria-label="Minuteur" title="Minuteur">
+            <span aria-hidden="true">⏱</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sidebar Menu -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu de navigation" hidden>
+        <div class="sidebar__backdrop" data-action="closeMenu"></div>
+        <div class="sidebar__panel">
+          <div class="sidebar__head">
+            <h2 class="sidebar__title">MindLock</h2>
+            <button class="icon-btn icon-btn--ghost" type="button" data-action="closeMenu" aria-label="Fermer le menu">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <nav class="sidebar__nav">
+            <a href="./welcome.html" class="sidebar__link">Accueil</a>
+            <a href="./onboarding.html" class="sidebar__link">Onboarding</a>
+            <a href="./today.html" class="sidebar__link">Aujourd'hui</a>
+            <a href="./summary.html" class="sidebar__link">Résumé</a>
+            <a href="./challenges.html" class="sidebar__link">Défis</a>
+            <a href="./goals.html" class="sidebar__link">Objectifs</a>
+            <a href="./friends.html" class="sidebar__link">Amis</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="screen">
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <h1>Objectifs personnels</h1>
+              <p class="muted">Définis des objectifs, suis ta progression, et reste motivé.</p>
+            </div>
+            <button class="btn btn--primary" type="button" data-action="openAddGoal">+ Ajouter</button>
+          </div>
+
+          <div class="card">
+            <div class="goal-summary">
+              <div>
+                <div class="muted">Aujourd’hui</div>
+                <div class="goal-summary__big"><span id="socialMinutes">0</span> min</div>
+                <div class="muted">sur les réseaux / apps distrayantes</div>
+              </div>
+              <div class="chip-row">
+                <span class="chip chip--soft" id="pointsChip">0 pts</span>
+                <span class="chip chip--soft" id="levelChip">Niveau 1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="goals-list" id="goalsList"></div>
+        </section>
+      </main>
+
+      <!-- Mobile tabbar (copied) -->
+      <nav class="tabbar" aria-label="Navigation principale">
+        <button class="tab" type="button" data-nav="today">
+          <span class="tab__icon" aria-hidden="true">⏱</span>
+          <span class="tab__label">Aujourd’hui</span>
+        </button>
+        <button class="tab" type="button" data-nav="summary">
+          <span class="tab__icon" aria-hidden="true">📊</span>
+          <span class="tab__label">Résumé</span>
+        </button>
+        <button class="tab is-active" type="button" data-nav="challenge" aria-current="page">
+          <span class="tab__icon" aria-hidden="true">🏆</span>
+          <span class="tab__label">Défis</span>
+        </button>
+        <button class="tab" type="button" data-nav="friends">
+          <span class="tab__icon" aria-hidden="true">👥</span>
+          <span class="tab__label">Amis</span>
+        </button>
+        <button class="tab" type="button" data-nav="profile">
+          <span class="tab__icon" aria-hidden="true">🙂</span>
+          <span class="tab__label">Profil</span>
+        </button>
+      </nav>
+
+      <!-- Add goal modal -->
+      <div class="modal" id="addGoalModal" role="dialog" aria-modal="true" aria-labelledby="addGoalTitle" hidden>
+        <div class="modal__backdrop" data-action="closeModal"></div>
+        <div class="modal__sheet">
+          <div class="modal__head">
+            <h2 id="addGoalTitle">Nouvel objectif</h2>
+            <button class="icon-btn" type="button" data-action="closeModal" aria-label="Fermer">✕</button>
+          </div>
+          <form id="addGoalForm" class="form">
+            <label class="field">
+              <span class="field__label">Type</span>
+              <select id="goalType" class="select">
+                <option value="social_limit">Réseaux sociaux (limite)</option>
+                <option value="focus_sessions">Sessions focus (quantité)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Cible</span>
+              <input id="goalTarget" type="number" min="1" step="1" value="120" required />
+              <span class="field__hint muted" id="goalHint">Ex: 120 = moins de 2h de réseaux sociaux</span>
+            </label>
+            <div class="field">
+              <div class="field__label" style="margin-bottom: 8px;">Choisir rapidement :</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn--soft" data-quick-target="60">1h (60)</button>
+                <button type="button" class="btn btn--soft" data-quick-target="120">2h (120)</button>
+                <button type="button" class="btn btn--soft" data-quick-target="180">3h (180)</button>
+                <button type="button" class="btn btn--soft" data-quick-target="1">1 session</button>
+                <button type="button" class="btn btn--soft" data-quick-target="2">2 sessions</button>
+                <button type="button" class="btn btn--soft" data-quick-target="3">3 sessions</button>
+              </div>
+              <div class="field__hint muted">Astuce: utilise 60/120/180 pour “limite”, et 1/2/3 pour “sessions focus”.</div>
+            </div>
+            <button class="btn btn--primary btn--wide" type="submit">Créer l’objectif</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+

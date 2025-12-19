@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindLock — Navigation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .home-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      .home-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: var(--purple);
+      }
+      .page-list {
+        display: grid;
+        gap: 16px;
+      }
+      .page-link {
+        display: block;
+        padding: 20px;
+        background: rgba(255,255,255,.86);
+        border: 1px solid rgba(111,91,255,.15);
+        border-radius: 18px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 18px;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(10,15,35,.08);
+      }
+      .page-link:hover {
+        background: rgba(111,91,255,.1);
+        border-color: var(--purple);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(10,15,35,.12);
+      }
+      .page-link:active {
+        transform: translateY(0);
+      }
+      .page-desc {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 6px;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="home-container">
+      <h1 class="home-title">MindLock</h1>
+      <div class="page-list">
+        <a href="./welcome.html" class="page-link">
+          Accueil
+          <div class="page-desc">Page d'accueil de l'application</div>
+        </a>
+        <a href="./onboarding.html" class="page-link">
+          Onboarding
+          <div class="page-desc">Configuration initiale et démarrage</div>
+        </a>
+        <a href="./today.html" class="page-link">
+          Aujourd'hui
+          <div class="page-desc">Vue du jour avec objectif quotidien</div>
+        </a>
+        <a href="./summary.html" class="page-link">
+          Résumé
+          <div class="page-desc">Statistiques et résumé de l'utilisation</div>
+        </a>
+        <a href="./challenges.html" class="page-link">
+          Défis
+          <div class="page-desc">Défis quotidiens et hebdomadaires</div>
+        </a>
+        <a href="./goals.html" class="page-link">
+          Objectifs
+          <div class="page-desc">Objectifs personnalisés</div>
+        </a>
+        <a href="./friends.html" class="page-link">
+          Amis
+          <div class="page-desc">Gestion des amis et invitations</div>
+        </a>
+        <a href="./index.html" class="page-link">
+          Application complète (SPA)
+          <div class="page-desc">Version single-page avec toutes les vues</div>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+
+

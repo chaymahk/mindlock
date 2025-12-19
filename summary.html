@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindLock — Résumé</title>
+    <meta name="description" content="MindLock — Résumé." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-multipage="1" data-initial-view="summary">
+    <div class="app-shell">
+      <header class="topbar" aria-label="En-tête">
+        <div class="topbar__left">
+          <button class="icon-btn" type="button" data-action="back" aria-label="Retour" title="Retour">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="icon-btn menu-btn" type="button" data-action="toggleMenu" aria-label="Menu" title="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+        <div class="topbar__title" id="topbarTitle">MindLock</div>
+        <div class="topbar__right">
+          <button class="icon-btn" type="button" data-action="next" aria-label="Suivant" title="Suivant">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="icon-btn" type="button" data-action="timer" aria-label="Minuteur" title="Minuteur">
+            <span aria-hidden="true">⏱</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sidebar Menu -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu de navigation" hidden>
+        <div class="sidebar__backdrop" data-action="closeMenu"></div>
+        <div class="sidebar__panel">
+          <div class="sidebar__head">
+            <h2 class="sidebar__title">MindLock</h2>
+            <button class="icon-btn icon-btn--ghost" type="button" data-action="closeMenu" aria-label="Fermer le menu">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <nav class="sidebar__nav">
+            <a href="./welcome.html" class="sidebar__link">Accueil</a>
+            <a href="./onboarding.html" class="sidebar__link">Onboarding</a>
+            <a href="./today.html" class="sidebar__link">Aujourd'hui</a>
+            <a href="./summary.html" class="sidebar__link">Résumé</a>
+            <a href="./challenges.html" class="sidebar__link">Défis</a>
+            <a href="./goals.html" class="sidebar__link">Objectifs</a>
+            <a href="./friends.html" class="sidebar__link">Amis</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="screen" id="screenRoot"></main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script>
+      (async () => {
+        const initialView = document.body?.dataset?.initialView || "welcome";
+        if (window.location.protocol === "file:") {
+          window.location.replace(`./index.html#view=${encodeURIComponent(initialView)}`);
+          return;
+        }
+        try {
+          const res = await fetch("./index.html", { cache: "no-store" });
+          if (!res.ok) {
+            console.error("Failed to fetch index.html:", res.status, res.statusText);
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const html = await res.text();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, "text/html");
+          
+          const screen = doc.querySelector("#screenRoot");
+          const tabbar = doc.querySelector(".tabbar");
+          const goalModal = doc.querySelector("#goalModal");
+          const toast = doc.querySelector("#toast");
+          
+          const appShell = document.querySelector(".app-shell");
+          if (!appShell) {
+            console.error("app-shell not found");
+            return;
+          }
+          
+          if (screen) {
+            const currentScreen = document.querySelector("#screenRoot");
+            if (currentScreen) {
+              currentScreen.replaceWith(screen);
+            } else {
+              appShell.appendChild(screen);
+            }
+          }
+          if (tabbar && !document.querySelector(".tabbar")) {
+            appShell.appendChild(tabbar);
+          }
+          if (goalModal && !document.querySelector("#goalModal")) {
+            appShell.appendChild(goalModal);
+          }
+          if (toast && !document.querySelector("#toast")) {
+            appShell.appendChild(toast);
+          }
+        } catch (err) {
+          console.error("Failed to load content from index.html:", err);
+          window.location.replace(`./index.html#view=${encodeURIComponent(initialView)}`);
+          return;
+        }
+        
+        // Cache-bust app.js so changes are visible immediately during development
+        if (!document.querySelector('script[src^="./app.js"]')) {
+          const s = document.createElement("script");
+          s.src = `./app.js?v=${Date.now()}`;
+          s.onerror = () => {
+            console.error("Failed to load app.js");
+          };
+          document.body.appendChild(s);
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindLock — Prototype web</title>
+    <meta name="description" content="Prototype web de gestion du temps d’écran (onboarding, objectifs, stats, défis)." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <script>
+      // Entry point for "format web": redirect to welcome page.
+      // This script only runs when index.html is loaded directly in the browser,
+      // not when fetched via fetch() API (which doesn't execute scripts).
+      (function() {
+        const path = window.location.pathname;
+        const isIndex = path.endsWith("/index.html") || path.endsWith("\\index.html") || path === "/" || (path.endsWith("/") && !path.includes("."));
+        if (isIndex && !path.includes("welcome.html")) {
+          window.location.replace("./welcome.html");
+        }
+      })();
+    </script>
+    <div class="app-shell">
+      <header class="topbar" aria-label="En-tête">
+        <div class="topbar__left" id="topbarLeft">
+          <button class="icon-btn menu-btn" type="button" data-action="toggleMenu" aria-label="Menu" title="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+        <div class="topbar__title" id="topbarTitle">MindLock</div>
+        <div class="topbar__right" id="topbarRight">
+          <button class="icon-btn" type="button" data-action="timer" aria-label="Minuteur" title="Minuteur">
+            <span aria-hidden="true">⏱</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sidebar Menu -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu de navigation" hidden>
+        <div class="sidebar__backdrop" data-action="closeMenu"></div>
+        <div class="sidebar__panel">
+          <div class="sidebar__head">
+            <h2 class="sidebar__title">MindLock</h2>
+            <button class="icon-btn icon-btn--ghost" type="button" data-action="closeMenu" aria-label="Fermer le menu">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+          <nav class="sidebar__nav">
+            <a href="./welcome.html" class="sidebar__link">Accueil</a>
+            <a href="./onboarding.html" class="sidebar__link">Onboarding</a>
+            <a href="./today.html" class="sidebar__link">Aujourd'hui</a>
+            <a href="./summary.html" class="sidebar__link">Résumé</a>
+            <a href="./challenges.html" class="sidebar__link">Défis</a>
+            <a href="./goals.html" class="sidebar__link">Objectifs</a>
+            <a href="./friends.html" class="sidebar__link">Amis</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="screen" id="screenRoot">
+        <!-- Welcome -->
+        <section class="view is-active" data-view="welcome" aria-labelledby="welcomeTitle">
+          <div class="splash" id="splash" aria-hidden="true">
+            <div class="splash__logo">MindLock</div>
+            <div class="splash__sub">Reprenez le contrôle de votre attention</div>
+          </div>
+          <div class="welcome-hero">
+            <div class="welcome-hero__cards" aria-hidden="true">
+              <div class="card-tilt card-tilt--stats">
+                <div class="mini-bars">
+                  <div class="mini-bars__row">
+                    <div class="mini-bars__bar mini-bars__bar--p1" style="width: 78%"></div>
+                    <div class="mini-bars__meta">22min</div>
+                  </div>
+                  <div class="mini-bars__row">
+                    <div class="mini-bars__bar mini-bars__bar--p2" style="width: 52%"></div>
+                    <div class="mini-bars__meta">12min</div>
+                  </div>
+                  <div class="mini-bars__row">
+                    <div class="mini-bars__bar mini-bars__bar--p3" style="width: 63%"></div>
+                    <div class="mini-bars__meta">18min</div>
+                  </div>
+                  <div class="mini-bars__row">
+                    <div class="mini-bars__bar mini-bars__bar--p4" style="width: 20%"></div>
+                    <div class="mini-bars__meta">5min</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-tilt card-tilt--streak">
+                <div class="streak">
+                  <div class="streak__headline">
+                    <span class="streak__flame" aria-hidden="true">🔥</span>
+                    <span class="streak__count" id="welcomeStreak">4</span>
+                  </div>
+                  <div class="streak__sub">Série de défis quotidiens</div>
+                  <div class="streak__days" aria-hidden="true">
+                    <span class="dot is-on"></span><span class="dot is-on"></span><span class="dot is-on"></span
+                    ><span class="dot is-on"></span><span class="dot"></span><span class="dot"></span
+                    ><span class="dot"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="invite">
+                <div class="avatar avatar--lg" aria-hidden="true">🙂</div>
+                <div class="invite__text">
+                  <div class="invite__title">Invitation au défi</div>
+                  <div class="invite__subtitle"><span id="welcomeInviter">Un ami</span> vous a invité à relever un défi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-copy">
+            <h1 id="welcomeTitle">Bienvenue chez MindLock.</h1>
+            <p class="muted">Augmentez votre productivité et votre concentration.</p>
+          </div>
+
+          <div class="welcome-cta">
+            <button class="btn btn--apple" type="button" data-action="appleSignIn">
+              <span class="btn__icon" aria-hidden="true"></span>
+              <span>Connectez-vous avec Apple</span>
+            </button>
+            <button class="btn btn--google" type="button" data-action="googleSignIn">
+              <span class="btn__icon" aria-hidden="true">G</span>
+              <span>Continuer avec Google</span>
+            </button>
+            <p class="fineprint">
+              En cliquant sur « Continuer avec Apple », vous reconnaissez avoir lu et compris et accepté les conditions
+              générales et la politique de confidentialité de Lumina.
+            </p>
+          </div>
+        </section>
+
+        <!-- Onboarding -->
+        <section class="view" data-view="onboarding" aria-labelledby="onboardingTitle">
+          <div class="progress">
+            <div class="progress__bar">
+              <div class="progress__fill" id="onboardingProgress" style="width: 40%"></div>
+            </div>
+            <div class="progress__meta"><span id="onboardingStep">2</span>/5</div>
+          </div>
+
+          <h1 id="onboardingTitle">Avant de nous lancer, explorons pourquoi tu es ici !</h1>
+          <p class="muted">Je veux…</p>
+
+          <div class="choice-list" role="list">
+            <button class="choice" type="button" data-choice="less_distracting">
+              <span class="choice__radio" aria-hidden="true"></span>
+              <span class="choice__label">Passez moins de temps sur des applications distrayantes</span>
+              <span class="choice__icon" aria-hidden="true">🌙</span>
+            </button>
+            <button class="choice" type="button" data-choice="understand_habits">
+              <span class="choice__radio" aria-hidden="true"></span>
+              <span class="choice__label">Comprendre comment je passe mon temps et prendre de meilleures décisions</span>
+              <span class="choice__icon" aria-hidden="true">📊</span>
+            </button>
+            <button class="choice" type="button" data-choice="better_focus">
+              <span class="choice__radio" aria-hidden="true"></span>
+              <span class="choice__label">Améliorer mon attention et ma concentration</span>
+              <span class="choice__icon" aria-hidden="true">🧩</span>
+            </button>
+            <button class="choice" type="button" data-choice="wellbeing">
+              <span class="choice__radio" aria-hidden="true"></span>
+              <span class="choice__label">Me sentir bien dans ma peau</span>
+              <span class="choice__icon" aria-hidden="true">💡</span>
+            </button>
+            <button class="choice" type="button" data-choice="people_first">
+              <span class="choice__radio" aria-hidden="true"></span>
+              <span class="choice__label">Donner la priorité aux gens plutôt qu’à la technologie</span>
+              <span class="choice__icon" aria-hidden="true">👥</span>
+            </button>
+          </div>
+
+          <button class="btn btn--primary btn--wide" type="button" data-action="continueOnboarding">
+            Choisissez-en 1 ou plus pour continuer
+          </button>
+        </section>
+
+        <!-- Today -->
+        <section class="view" data-view="today" aria-label="Aujourd’hui">
+          <div class="today-head">
+            <div>
+              <div class="muted">Bonjour !</div>
+              <h1>Soyons productifs aujourd’hui</h1>
+            </div>
+            <button class="icon-btn icon-btn--ghost" type="button" data-action="openGoal" aria-label="Définir l'objectif">
+              <span aria-hidden="true">⏲</span>
+            </button>
+          </div>
+
+          <div class="goal-tip" role="button" tabindex="0" data-action="openGoal">
+            <div class="goal-tip__title">Durée de l’objectif quotidien</div>
+            <div class="goal-tip__sub muted">Cliquez pour définir ou modifier l’objectif quotidien</div>
+            <div class="goal-tip__meta">
+              <span class="goal-tip__step"><span id="goalStep">1</span>/5</span>
+              <span class="goal-tip__next">Suivant</span>
+            </div>
+          </div>
+
+          <div class="notice" id="limitNotice" hidden>
+            <div class="notice__icon" aria-hidden="true">🔒</div>
+            <div class="notice__text">
+              <div class="notice__title">Blocage (simulation)</div>
+              <div class="notice__sub muted" id="limitNoticeText">Définis un objectif pour démarrer le minuteur.</div>
+            </div>
+          </div>
+
+          <div class="ring">
+            <div class="ring__inner">
+              <div class="ring__label muted">Aucun but cible</div>
+              <div class="ring__time" id="todayTime">0:00</div>
+              <div class="ring__streak muted">
+                <span aria-hidden="true">🔥</span>
+                <span id="todayStreak">0</span> jours consécutifs
+              </div>
+            </div>
+          </div>
+
+          <div class="play">
+            <button class="play__btn" type="button" data-action="startFocus" aria-label="Démarrer une session focus">
+              <span class="play__triangle" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="view" data-view="summary" aria-label="Résumé">
+          <div class="summary-head">
+            <h1>Résumé</h1>
+            <button class="icon-btn" type="button" data-action="pickDate" aria-label="Calendrier" title="Calendrier">
+              <span aria-hidden="true">🗓</span>
+            </button>
+          </div>
+          <div class="summary-date muted" id="summaryDate">Aujourd’hui</div>
+
+          <div class="week">
+            <div class="week__labels muted">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+            <div class="week__dots" id="weekDots" aria-label="Série hebdomadaire"></div>
+          </div>
+
+          <article class="card">
+            <div class="card__row">
+              <div class="donut" aria-hidden="true"></div>
+              <div>
+                <div class="card__big" id="summaryTotal">2h 46min</div>
+                <div class="muted">
+                  <span class="pill pill--ok"></span>
+                  Objectif quotidien <span id="summaryGoal">3h</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="legend">
+              <span class="legend__item"><span class="legend__swatch"></span> Usage</span>
+              <span class="legend__item"><span class="legend__swatch legend__swatch--stripe"></span> Gamme typique</span>
+            </div>
+
+            <div class="bars" id="usageBars"></div>
+          </article>
+
+          <h2 class="section-title">Points forts</h2>
+          <article class="card">
+            <div class="highlight">
+              <div class="highlight__title"><span aria-hidden="true">🔥</span> Temps d’écran</div>
+              <div class="muted" id="highlightText">
+                Votre temps d’écran était 20% inférieur à celui de vos pairs aujourd’hui. Continue !
+              </div>
+            </div>
+            <div class="spark" aria-hidden="true"></div>
+          </article>
+
+          <!-- Wellbeing / notes -->
+          <div class="mini-cards" aria-label="Bien-être">
+            <article class="card mini-card" aria-label="Ramassage">
+              <div class="mini-card__left">
+                <div class="mini-card__icon" aria-hidden="true">📘</div>
+                <div class="mini-card__title">Ramassage</div>
+              </div>
+              <div class="mini-card__value" id="pickupCount">0</div>
+            </article>
+
+            <article class="card mini-card" aria-label="Journal d’humeur">
+              <div class="mini-card__left">
+                <div class="mini-card__icon mini-card__icon--mood" aria-hidden="true">🧠</div>
+                <div>
+                  <div class="mini-card__title" style="color: rgba(211,76,255,.95);">Journal d'humeur</div>
+                  <div class="mini-card__sub">
+                    <span id="moodLabel">—</span>
+                    <span class="muted" id="moodTime" style="margin-left: 8px;">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-card__emoji" id="moodEmoji" aria-hidden="true">🙂</div>
+            </article>
+
+            <article class="card mini-card mini-card--note" aria-label="Résumé du jour">
+              <label class="mini-note">
+                <div class="mini-note__label muted">Résumé…</div>
+                <textarea id="dayNote" class="mini-note__input" rows="2" placeholder="Résumé…"></textarea>
+              </label>
+            </article>
+          </div>
+        </section>
+
+        <!-- Friends -->
+        <section class="view" data-view="friends" aria-label="Amis">
+          <div class="friends-head">
+            <h1>Amis</h1>
+          </div>
+
+          <label class="search" aria-label="Rechercher ou inviter">
+            <span class="search__icon" aria-hidden="true">🔎</span>
+            <input id="friendsSearch" type="search" placeholder="Rechercher ou inviter" />
+          </label>
+
+          <div class="friends-list" id="friendsList"></div>
+
+          <div class="friends-cta">
+            <button class="btn btn--soft" type="button" data-action="inviteFriends">
+              <span aria-hidden="true">🎁</span>
+              Inviter des amis
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Navigation principale">
+        <button class="tab is-active" type="button" data-nav="today" aria-current="page">
+          <span class="tab__icon" aria-hidden="true">◔</span>
+          <span class="tab__label">Aujourd’hui</span>
+        </button>
+        <button class="tab" type="button" data-nav="summary">
+          <span class="tab__icon" aria-hidden="true">▮▮▮</span>
+          <span class="tab__label">Résumé</span>
+        </button>
+        <button class="tab" type="button" data-nav="challenge">
+          <span class="tab__icon" aria-hidden="true">🏆</span>
+          <span class="tab__label">Défis</span>
+        </button>
+        <button class="tab" type="button" data-nav="friends">
+          <span class="tab__icon" aria-hidden="true">👥</span>
+          <span class="tab__label">Amis</span>
+        </button>
+        <button class="tab" type="button" data-nav="profile">
+          <span class="tab__icon" aria-hidden="true">🙂</span>
+          <span class="tab__label">Profil</span>
+        </button>
+      </nav>
+
+      <!-- Modals -->
+      <div class="modal" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle" hidden>
+        <div class="modal__backdrop" data-action="closeModal"></div>
+        <div class="modal__sheet">
+          <div class="modal__head">
+            <h2 id="goalModalTitle">Objectif quotidien</h2>
+            <button class="icon-btn" type="button" data-action="closeModal" aria-label="Fermer">✕</button>
+          </div>
+          <form id="goalForm" class="form">
+            <label class="field">
+              <span class="field__label">Durée (minutes)</span>
+              <input id="goalMinutes" type="number" min="10" step="5" placeholder="Ex: 120, 180, 240..." required />
+              <span class="field__hint muted">Ex: 180 = 3 heures. Le “blocage” est simulé côté interface.</span>
+            </label>
+            <div class="field">
+              <div class="field__label" style="margin-bottom: 8px;">Cliquez sur une durée pour la définir automatiquement :</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn--soft" data-quick-goal="120">2 heures (120 min)</button>
+                <button type="button" class="btn btn--soft" data-quick-goal="180">3 heures (180 min)</button>
+                <button type="button" class="btn btn--soft" data-quick-goal="240">4 heures (240 min)</button>
+                <button type="button" class="btn btn--soft" data-quick-goal="300">5 heures (300 min)</button>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--wide" type="submit">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
